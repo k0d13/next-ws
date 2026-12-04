@@ -1,4 +1,4 @@
-# next@16.4.2
+# next@16.5.0
 ===================================================================
 --- a/dist/server/request/cookies.js
 +++ b/dist/server/request/cookies.js
