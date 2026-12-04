@@ -1,8 +1,8 @@
-# next@16.4.2
+# next@16.5.0
 ===================================================================
 --- a/dist/server/lib/router-server.js
 +++ b/dist/server/lib/router-server.js
-@@ -790,13 +790,13 @@
+@@ -833,13 +833,13 @@
              // TODO: allow upgrade requests to pages/app paths?
              // this was not previously supported
              if (matchedOutput) {
