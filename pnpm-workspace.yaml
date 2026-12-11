@@ -4,7 +4,7 @@ packages:
   - 'tests/integration'
 
 catalog:
-  next: 16.4.6
+  next: '16.5.1'
   react: 19.3.1
   react-dom: 19.3.1
   '@types/react': 19.3.0

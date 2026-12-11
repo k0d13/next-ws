@@ -1,4 +1,4 @@
-# next@16.4.2
+# next@16.5.1
 ===================================================================
 --- a/dist/build/webpack/plugins/next-types-plugin/index.js
 +++ b/dist/build/webpack/plugins/next-types-plugin/index.js
