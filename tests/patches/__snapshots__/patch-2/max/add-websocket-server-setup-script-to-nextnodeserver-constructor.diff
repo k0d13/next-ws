@@ -1,8 +1,8 @@
-# next@16.4.2
+# next@16.5.1
 ===================================================================
 --- a/dist/server/next-server.js
 +++ b/dist/server/next-server.js
-@@ -512,7 +512,16 @@
+@@ -547,7 +547,16 @@
          }
          const shouldRemoveUncaughtErrorAndRejectionListeners = Boolean((_options_conf_experimental1 = options.conf.experimental) == null ? void 0 : _options_conf_experimental1.removeUncaughtErrorAndRejectionListeners);
          (0, _processerrorhandlers.installProcessErrorHandlers)(shouldRemoveUncaughtErrorAndRejectionListeners);
