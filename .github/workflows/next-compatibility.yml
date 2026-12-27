@@ -8,6 +8,11 @@ on:
   schedule:
     - cron: '0 0 * * *'
 
+concurrency:
+  group: ${{ github.workflow }}
+  # Runs wait for each other, so two of them cannot both open an issue.
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
