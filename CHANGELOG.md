@@ -1,5 +1,11 @@
 # next-ws
 
+## 3.0.1
+
+### Patch Changes
+
+- 4d4a987: Stop warning about Next.js versions newer than the last one tested, every version in the supported range is now checked daily
+
 ## 3.0.0
 
 ### Major Changes
