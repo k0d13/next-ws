@@ -1,6 +1,6 @@
 {
   "name": "next-ws",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Add support for WebSockets in the Next.js app directory",
   "keywords": [
     "client",
