@@ -40,9 +40,6 @@ export default defineCommand({
       console.log(
         'If you encounter any issues please report them at https://github.com/k0d13/next-ws/issues',
       );
-    } else if (semver.gt(current, patch.tested)) {
-      // Every step checks it found what it changes, so an untested version either works or fails here
-      console.warn(`Next.js v${current} is newer than v${patch.tested}, the last version tested`);
     }
 
     console.info(`Patching Next.js v${current} with '${patch.versions}'`);

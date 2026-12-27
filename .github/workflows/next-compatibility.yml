@@ -1,0 +1,73 @@
+name: Next.js Compatibility
+
+# Tests next-ws against the newest Next.js every day. The supported range already
+# covers new releases, so nothing needs to change unless this fails, in which case
+# it opens an issue.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 0 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Testing (next@latest)
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+      # Only these steps say anything about Next.js, a failed install does not
+      broken: ${{ steps.tests.outcome == 'failure' || steps.range.outcome == 'failure' }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup toolchain
+        uses: $/.github/actions/toolchain
+
+      - name: Install the latest Next.js
+        id: next
+        run: |
+          pnpm --filter @next-ws/integration-tests add next@latest
+          version=$(jq -r .version tests/integration/node_modules/next/package.json)
+          echo "Testing against Next.js $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Run integration tests
+        id: tests
+        run: pnpm test:integration --retry 1
+
+      # The tests patch with `--yes`, so they pass on a version outside the supported
+      # range. Without it, and with no terminal to ask in, the command fails instead.
+      - name: Check the version is in the supported range
+        id: range
+        working-directory: tests/integration
+        run: node ../../dist/cli.cjs patch
+
+  report:
+    name: Opening Issue
+    needs: [test]
+    if: ${{ !cancelled() && needs.test.outputs.broken == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+
+    steps:
+      - name: Open an issue unless there is one already
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: next-ws does not work with the latest Next.js
+          VERSION: ${{ needs.test.outputs.version }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          existing=$(gh issue list --state open --label patches --limit 100 --json number,title \
+            --jq 'map(select(.title == env.TITLE)) | .[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Already reported in issue $existing"
+            exit 0
+          fi
+          gh issue create --title "$TITLE" --label bug --label patches \
+            --body "The daily check failed on Next.js $VERSION, see [the run]($RUN_URL) for what broke."
