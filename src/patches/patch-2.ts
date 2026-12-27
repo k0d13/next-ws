@@ -161,6 +161,5 @@ export const patchCookies = patchRequestFunction('cookies', 'next:dist/server/re
 export default definePatch({
   name: 'patch-2',
   versions: '>=15.0.0 <17.0.0',
-  tested: '16.4.2',
   steps: [patchNextNodeServer, patchRouterServer, patchNextTypesPlugin, patchHeaders, patchCookies],
 });

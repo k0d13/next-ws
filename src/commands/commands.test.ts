@@ -13,7 +13,7 @@ vi.mock('~/patches/helpers/next.js', () => ({
 
 const execute = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('~/patches/index.js', () => ({
-  default: [{ name: 'patch', versions: '>=15.0.0 <17.0.0', tested: '16.4.1', steps: [], execute }],
+  default: [{ name: 'patch', versions: '>=15.0.0 <17.0.0', steps: [], execute }],
 }));
 
 const console = vi.hoisted(() => ({
@@ -58,13 +58,11 @@ describe('patch', () => {
     expect(execute).not.toHaveBeenCalled();
   });
 
-  it('warns without asking for a version newer than the tested one', async () => {
+  it('patches a new version in the supported range without asking or warning', async () => {
     next.version = '16.9.0';
     await patchCommand.action({ yes: false });
     expect(console.confirm).not.toHaveBeenCalled();
-    expect(console.warn).toHaveBeenCalledWith(
-      'Next.js v16.9.0 is newer than v16.4.1, the last version tested',
-    );
+    expect(console.warn).not.toHaveBeenCalled();
     expect(execute).toHaveBeenCalledOnce();
   });
 

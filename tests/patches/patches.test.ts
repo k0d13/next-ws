@@ -22,18 +22,17 @@ vi.mock('~/patches/helpers/next.js', () => ({
 const { default: patches } = await import('~/patches/index.js');
 
 /**
- * Versions every patch is checked against. The lowest version and the newest tested one are always
- * included, so when the daily bump raises `tested` the `max` snapshots show what changed in
- * Next.js.
+ * Versions each patch is checked against, on top of the lowest it supports. Newer releases are
+ * covered by the daily compatibility workflow, so `max` only needs raising when a patch changes.
  */
-const extraVersions: Record<string, string[]> = {
-  'patch-2': ['15.5.28'],
+const testVersions: Record<string, { max: string; extra: string[] }> = {
+  'patch-2': { max: '16.4.2', extra: ['15.5.28'] },
 };
 
 const targets = patches.flatMap((patch) => [
   { patch, label: 'min', version: semver.minVersion(patch.versions)!.version },
-  { patch, label: 'max', version: patch.tested },
-  ...(extraVersions[patch.name] ?? []).map((version) => ({ patch, label: version, version })),
+  { patch, label: 'max', version: testVersions[patch.name]!.max },
+  ...testVersions[patch.name]!.extra.map((version) => ({ patch, label: version, version })),
 ]);
 
 /** Paths inside the Next.js package that a patch touches. */

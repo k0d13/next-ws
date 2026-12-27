@@ -8,8 +8,6 @@ export interface PatchDefinition {
   name: string;
   /** Next.js versions the patch applies to. */
   versions: `>=${string}.${string}.${string} <${string}.${string}.${string}`;
-  /** Newest Next.js version the patch has been tested against, the daily bump workflow updates it. */
-  tested: `${string}.${string}.${string}`;
   steps: PatchStep[];
 }
 
